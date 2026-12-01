@@ -1,14 +1,23 @@
+use raylib::ffi::Vector2;
+
 use crate::ponto2::Ponto2;
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
-#[derive(Copy, Clone)]
+#[derive(Copy, Clone, Default, PartialEq)]
 pub struct Vetor2 {
     x: f32,
     y: f32,
 }
 
 impl Vetor2 {
-    pub fn new(x: f32, y: f32) -> Self {
+    pub const ZERO: Self = Self::new(0., 0.);
+    pub const ONE: Self = Self::new(1., 1.);
+    pub const RIGHT: Self = Self::new(1., 0.);
+    pub const LEFT: Self = Self::new(-1., 0.);
+    pub const UP: Self = Self::new(0., -1.);
+    pub const DOWN: Self = Self::new(0., 1.);
+
+    pub const fn new(x: f32, y: f32) -> Self {
         Self { x, y }
     }
 
@@ -94,6 +103,31 @@ impl Vetor2 {
         } else {
             v.cross(a - c) * v.cross(b - c) < 0.0
         }
+    }
+
+    pub fn angle_to(self, rhs: Self) -> f32 {
+        f32::atan2(self.y - rhs.y, self.x - rhs.x)
+    }
+}
+
+impl From<Vetor2> for Vector2 {
+    fn from(value: Vetor2) -> Self {
+        let Vetor2 { x, y } = value;
+        Self { x, y }
+    }
+}
+
+impl From<&Vetor2> for Vector2 {
+    fn from(value: &Vetor2) -> Self {
+        let Vetor2 { x, y } = *value;
+        Self { x, y }
+    }
+}
+
+impl From<(f32, f32)> for Vetor2 {
+    fn from(value: (f32, f32)) -> Self {
+        let (x, y) = value;
+        Self { x, y }
     }
 }
 
