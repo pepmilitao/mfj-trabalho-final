@@ -1,4 +1,4 @@
-use matematica_e_fisica_para_jogos::shapes::circle::Circle2;
+use matematica_e_fisica_para_jogos::prelude::*;
 use raylib::prelude::*;
 
 fn main() {
@@ -7,7 +7,7 @@ fn main() {
     let (mut rl, thread) = raylib::init()
         .log_level(TraceLogLevel::LOG_ERROR)
         .size(width, height)
-        .title("Circle")
+        .title("Circle Collision Test")
         .build();
 
     let mut a = Circle2::new((300., 300.).into(), 100.);

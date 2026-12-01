@@ -1,6 +1,6 @@
 #![allow(dead_code)]
 
-use crate::vetor2::Vetor2;
+use crate::{shapes::CollidesWith, vetor2::Vetor2};
 
 #[derive(Clone, Copy, Default)]
 pub struct Circle2 {
@@ -18,8 +18,10 @@ impl Circle2 {
     pub fn is_degenerate(self) -> bool {
         self.radius <= 1e-6
     }
+}
 
-    pub fn collides_with(self, rhs: Self) -> bool {
+impl CollidesWith for Circle2 {
+    fn collides_with(self, rhs: Self) -> bool {
         let degenerate = self.is_degenerate() || rhs.is_degenerate();
         let distance = (rhs.center - self.center).mag();
         !degenerate && distance <= self.radius + rhs.radius
