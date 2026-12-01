@@ -10,7 +10,7 @@ fn main() {
         .title("AABB Collision Test")
         .build();
 
-    let mut a = AABB2::new_into((300., 300.), (100., 100.));
+    let mut a = AABB2::new_into((300., 300.), (220., 100.));
     let mut b = AABB2::new_into((500., 300.), (100., 200.));
 
     while !rl.window_should_close() {
