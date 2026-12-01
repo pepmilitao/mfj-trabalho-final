@@ -3,7 +3,7 @@ use raylib::ffi::Vector2;
 use crate::ponto2::Ponto2;
 use std::ops::{Add, Div, Mul, Neg, Sub};
 
-#[derive(Copy, Clone, Default, PartialEq)]
+#[derive(Debug, Copy, Clone, Default, PartialEq)]
 pub struct Vetor2 {
     x: f32,
     y: f32,
@@ -45,8 +45,13 @@ impl Vetor2 {
         (self.x, self.y)
     }
 
+    #[inline]
+    pub fn mag_square(self) -> f32 {
+        self.x * self.x + self.y * self.y
+    }
+
     pub fn mag(&self) -> f32 {
-        (self.x * self.x + self.y * self.y).sqrt()
+        self.mag_square().sqrt()
     }
 
     pub fn normalize(&self) -> Self {

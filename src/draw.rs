@@ -1,6 +1,24 @@
 use crate::{ponto2::Ponto2, vetor2::Vetor2};
 use raylib::prelude::*;
 
+pub trait RaylibShapeDrawing
+where
+    Self: std::marker::Sized,
+{
+    fn draw(self, d: &mut RaylibDrawHandle, color: Color);
+    fn draw_lines(self, d: &mut RaylibDrawHandle, color: Color) {
+        let _ = color;
+        let _ = d;
+        todo!()
+    }
+    fn draw_lines_ex(self, d: &mut RaylibDrawHandle, line_thick: f32, color: Color) {
+        let _ = color;
+        let _ = line_thick;
+        let _ = d;
+        todo!()
+    }
+}
+
 pub enum PosTexto {
     Meio,
     Final,

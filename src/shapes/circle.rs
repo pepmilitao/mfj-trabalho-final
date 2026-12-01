@@ -1,14 +1,16 @@
 #![allow(dead_code)]
 
-use crate::{shapes::CollidesWith, vetor2::Vetor2};
+use raylib::drawing::RaylibDraw;
 
-#[derive(Clone, Copy, Default)]
-pub struct Circle2 {
+use crate::{draw::RaylibShapeDrawing, shapes::CollidesWith, vetor2::Vetor2};
+
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Circle {
     pub center: Vetor2,
     pub radius: f32,
 }
 
-impl Circle2 {
+impl Circle {
     pub const UNIT: Self = Self::new(Vetor2::ZERO, 1.);
 
     pub const fn new(center: Vetor2, radius: f32) -> Self {
@@ -20,10 +22,22 @@ impl Circle2 {
     }
 }
 
-impl CollidesWith for Circle2 {
+impl CollidesWith for Circle {
     fn collides_with(self, rhs: Self) -> bool {
         let degenerate = self.is_degenerate() || rhs.is_degenerate();
         let distance = (rhs.center - self.center).mag();
         !degenerate && distance <= self.radius + rhs.radius
+    }
+}
+
+impl RaylibShapeDrawing for Circle {
+    fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
+        let Circle { center, radius } = self;
+        d.draw_circle_v(center, radius, color);
+    }
+
+    fn draw_lines(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
+        let Circle { center, radius } = self;
+        d.draw_circle_lines_v(center, radius, color);
     }
 }

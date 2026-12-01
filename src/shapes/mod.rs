@@ -1,5 +1,7 @@
+mod aabb;
 mod circle;
 
+pub use aabb::*;
 pub use circle::*;
 
 pub trait CollidesWith<Rhs: Copy = Self> {
