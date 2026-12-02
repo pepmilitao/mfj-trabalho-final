@@ -7,7 +7,7 @@ fn main() {
     let (mut rl, thread) = raylib::init()
         .log_level(TraceLogLevel::LOG_ERROR)
         .size(width, height)
-        .title("AABB Collision Test")
+        .title("AABBxCircle Collision Test")
         .build();
 
     let mut a = AABB2::new_into((300., 300.), (420., 400.));

@@ -21,6 +21,10 @@ impl Vetor2 {
         Self { x, y }
     }
 
+    pub fn from_angle(theta: f32) -> Self {
+        Self::new(theta.cos(), theta.sin())
+    }
+
     pub fn set_x(&mut self, x: f32) {
         self.x = x
     }

@@ -21,3 +21,10 @@ impl From<(Vetor2, Vetor2)> for Line {
         Self::new(p1, p2)
     }
 }
+
+impl From<Line> for (Vetor2, Vetor2) {
+    fn from(value: Line) -> Self {
+        let Line { p1, p2 } = value;
+        (p1, p2)
+    }
+}

@@ -1,10 +1,12 @@
 mod aabb;
 mod circle;
 mod line;
+mod obb;
 
 pub use aabb::*;
 pub use circle::*;
 pub use line::*;
+pub use obb::*;
 
 use crate::vetor2::Vetor2;
 
