@@ -17,6 +17,10 @@ impl Circle {
         Self { center, radius }
     }
 
+    pub fn new_into(center: impl Into<Vetor2>, radius: f32) -> Self {
+        Self::new(center.into(), radius)
+    }
+
     pub fn is_degenerate(self) -> bool {
         self.radius <= 1e-6
     }

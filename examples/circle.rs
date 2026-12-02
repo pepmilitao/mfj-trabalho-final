@@ -10,8 +10,8 @@ fn main() {
         .title("Circle Collision Test")
         .build();
 
-    let mut a = Circle::new((300., 300.).into(), 100.);
-    let mut b = Circle::new((500., 300.).into(), 100.);
+    let mut a = Circle::new_into((300., 300.), 100.);
+    let mut b = Circle::new_into((500., 300.), 100.);
 
     while !rl.window_should_close() {
         let mut d = rl.begin_drawing(&thread);
