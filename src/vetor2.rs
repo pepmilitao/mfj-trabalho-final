@@ -5,8 +5,8 @@ use std::ops::{Add, Div, Mul, Neg, Sub};
 
 #[derive(Debug, Copy, Clone, Default, PartialEq)]
 pub struct Vetor2 {
-    x: f32,
-    y: f32,
+    pub x: f32,
+    pub y: f32,
 }
 
 impl Vetor2 {
@@ -29,11 +29,11 @@ impl Vetor2 {
         self.y = y
     }
 
-    pub fn get_x(&self) -> f32 {
+    pub const fn get_x(&self) -> f32 {
         self.x
     }
 
-    pub fn get_y(&self) -> f32 {
+    pub const fn get_y(&self) -> f32 {
         self.y
     }
 
@@ -112,6 +112,10 @@ impl Vetor2 {
 
     pub fn angle_to(self, rhs: Self) -> f32 {
         f32::atan2(self.y - rhs.y, self.x - rhs.x)
+    }
+
+    pub fn is_parallel(self, rhs: Self) -> bool {
+        self.cross(rhs).abs() <= 1e-6
     }
 }
 

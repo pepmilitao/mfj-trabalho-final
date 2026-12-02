@@ -1,0 +1,23 @@
+use crate::vetor2::Vetor2;
+
+pub struct Line {
+    pub p1: Vetor2,
+    pub p2: Vetor2,
+}
+
+impl Line {
+    pub const fn new(p1: Vetor2, p2: Vetor2) -> Self {
+        Self { p1, p2 }
+    }
+
+    pub fn new_into(p1: impl Into<Vetor2>, p2: impl Into<Vetor2>) -> Self {
+        Self::new(p1.into(), p2.into())
+    }
+}
+
+impl From<(Vetor2, Vetor2)> for Line {
+    fn from(value: (Vetor2, Vetor2)) -> Self {
+        let (p1, p2) = value;
+        Self::new(p1, p2)
+    }
+}
