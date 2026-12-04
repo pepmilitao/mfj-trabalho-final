@@ -14,8 +14,8 @@ fn main() {
     let v_1 = (0.5145, -0.8575);
     let u_2 = (0.9806, -0.1961);
     let v_2 = (0.1961, 0.9806);
-    let mut a = OBB2::new_into((260., 200.), (100., 60.), (u_1.into(), v_1.into()));
-    let mut b = OBB2::new_into((300., 250.), (100., 60.), (u_2.into(), v_2.into()));
+    let mut a = OBB::new_into((260., 200.), (100., 60.), (u_1.into(), v_1.into()));
+    let mut b = OBB::new_into((300., 250.), (100., 60.), (u_2.into(), v_2.into()));
 
     while !rl.window_should_close() {
         let mut d = rl.begin_drawing(&thread);

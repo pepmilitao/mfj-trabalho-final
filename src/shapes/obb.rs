@@ -9,14 +9,14 @@ use rayon::iter::{ParallelBridge, ParallelIterator};
 use crate::prelude::*;
 
 #[derive(Debug, Clone, Copy)]
-pub struct OBB2 {
+pub struct OBB {
     pub center: Vetor2,
     pub extents: Vetor2,
     pub u: Vetor2,
     pub v: Vetor2,
 }
 
-impl OBB2 {
+impl OBB {
     #[inline]
     pub fn new(center: Vetor2, extents: Vetor2, matrix: (Vetor2, Vetor2)) -> Self {
         let (u, v) = (matrix.0.normalize(), matrix.1.normalize());
@@ -54,7 +54,7 @@ impl OBB2 {
         let extents = Vetor2::new(maxu - minu, maxv - minv) / 2.0;
         let center = ((minu + maxu) * u + (minv + maxv) * v) / 2.0;
 
-        OBB2::new(center, extents, (u, v))
+        OBB::new(center, extents, (u, v))
     }
 
     pub fn from_points(points: &Vec<Vetor2>) -> Self {
@@ -62,7 +62,7 @@ impl OBB2 {
 
         (-90..90)
             .par_bridge()
-            .map(|t| OBB2::from_angle_enclosing(points, (t as f32).to_radians()))
+            .map(|t| OBB::from_angle_enclosing(points, (t as f32).to_radians()))
             .min_by(|a, b| a.area().total_cmp(&b.area()))
             .unwrap()
     }
@@ -72,7 +72,7 @@ impl OBB2 {
     }
 }
 
-impl Default for OBB2 {
+impl Default for OBB {
     #[inline]
     fn default() -> Self {
         Self {
@@ -84,7 +84,7 @@ impl Default for OBB2 {
     }
 }
 
-impl Collider for OBB2 {
+impl Collider for OBB {
     #[inline]
     fn size(&self) -> Vetor2 {
         self.extents * 2.0
@@ -130,13 +130,13 @@ impl Collider for OBB2 {
     }
 }
 
-impl CollidesWith for OBB2 {}
+impl CollidesWith for OBB {}
 
-impl CollidesWith<Circle> for OBB2 {}
+impl CollidesWith<Circle> for OBB {}
 
-impl CollidesWith<AABB2> for OBB2 {}
+impl CollidesWith<AABB> for OBB {}
 
-impl RaylibShapeDrawing for OBB2 {
+impl RaylibShapeDrawing for OBB {
     fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
         let rotation = self.u.angle_to(Vetor2::RIGHT).to_degrees();
         let origin = self.extents * 0.5;

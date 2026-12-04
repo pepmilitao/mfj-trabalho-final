@@ -23,9 +23,9 @@ impl Circle {
         Self::new(center.into(), radius)
     }
 
-    fn from_enclosing(points: &Vec<Vetor2>) -> Self {
+    pub fn from_points(points: &Vec<Vetor2>) -> Self {
         assert!(points.len() > 0, "Nuvem de pontos deve ser maior que zero!");
-        let AABB2 { min, max } = AABB2::from_enclosing(points);
+        let AABB { min, max } = AABB::from_points(points);
         let center = (min + max) / 2.0;
         let radius = points
             .iter()
@@ -111,9 +111,9 @@ impl Collider for Circle {
 
 impl CollidesWith for Circle {}
 
-impl CollidesWith<AABB2> for Circle {}
+impl CollidesWith<AABB> for Circle {}
 
-impl CollidesWith<OBB2> for Circle {}
+impl CollidesWith<OBB> for Circle {}
 
 impl RaylibShapeDrawing for Circle {
     #[inline]

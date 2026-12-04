@@ -13,13 +13,13 @@ fn main() {
 
     let u_1 = Vetor2::RIGHT;
     let v_1 = Vetor2::DOWN;
-    let mut a = OBB2::new_into(
+    let mut a = OBB::new_into(
         (300., 300.),
         (20., 60.),
         (Vetor2::new(0.5, -0.5), Vetor2::new(0.5, 0.5)),
     );
     let mut b = Circle::new_into((500., 300.), 100.);
-    let mut c = AABB2::new_into((400., 200.), (420., 230.));
+    let mut c = AABB::new_into((400., 200.), (420., 230.));
 
     let mut p: Point;
 

@@ -12,7 +12,7 @@ fn main() {
 
     let u_1 = (0.8575, 0.5145);
     let v_1 = (0.5145, -0.8575);
-    let mut a = OBB2::new_into((260., 200.), (100., 60.), (u_1.into(), v_1.into()));
+    let mut a = OBB::new_into((260., 200.), (100., 60.), (u_1.into(), v_1.into()));
     let mut b = Circle::new_into((500., 300.), 100.);
 
     while !rl.window_should_close() {

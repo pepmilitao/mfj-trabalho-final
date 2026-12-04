@@ -4,7 +4,7 @@ use raylib::drawing::RaylibDraw;
 
 use crate::{
     draw::RaylibShapeDrawing,
-    shapes::{AABB2, Circle, Collider, OBB2},
+    shapes::{AABB, Circle, Collider, OBB},
     vetor2::Vetor2,
 };
 
@@ -21,15 +21,15 @@ impl IsInCollider<Circle> for Point {
     }
 }
 
-impl IsInCollider<AABB2> for Point {
-    fn is_in(self, rhs: AABB2) -> bool {
-        let AABB2 { min, max } = rhs;
+impl IsInCollider<AABB> for Point {
+    fn is_in(self, rhs: AABB) -> bool {
+        let AABB { min, max } = rhs;
         !(min.x > self.x || min.y > self.y || max.x < self.x || max.y < self.y)
     }
 }
 
-impl IsInCollider<OBB2> for Point {
-    fn is_in(self, rhs: OBB2) -> bool {
+impl IsInCollider<OBB> for Point {
+    fn is_in(self, rhs: OBB) -> bool {
         let st = self - rhs.center;
         let nv = Vetor2::new(
             st.dot(rhs.u),

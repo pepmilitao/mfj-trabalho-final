@@ -3,17 +3,17 @@ use raylib::{drawing::RaylibDraw, ffi::Rectangle};
 
 use crate::{
     draw::RaylibShapeDrawing,
-    shapes::{Circle, Collider, CollidesWith, Line, OBB2},
+    shapes::{Circle, Collider, CollidesWith, Line, OBB},
     vetor2::Vetor2,
 };
 
 #[derive(Debug, Clone, Copy)]
-pub struct AABB2 {
+pub struct AABB {
     pub min: Vetor2,
     pub max: Vetor2,
 }
 
-impl AABB2 {
+impl AABB {
     pub const UNIT: Self = Self::new(Vetor2::ZERO, Vetor2::ONE);
 
     #[inline]
@@ -28,7 +28,7 @@ impl AABB2 {
         Self::new(p1.into(), p2.into())
     }
 
-    pub fn from_enclosing(points: &Vec<Vetor2>) -> Self {
+    pub fn from_points(points: &Vec<Vetor2>) -> Self {
         assert!(points.len() > 0, "Nuvem de pontos deve ser maior que zero!");
         let (mut minx, mut miny) = (f32::INFINITY, f32::INFINITY);
         let (mut maxx, mut maxy) = (-f32::INFINITY, -f32::INFINITY);
@@ -40,7 +40,7 @@ impl AABB2 {
             maxy = maxy.max(p.y);
         }
 
-        AABB2::new(Vetor2::new(minx, miny), Vetor2::new(maxx, maxy))
+        AABB::new(Vetor2::new(minx, miny), Vetor2::new(maxx, maxy))
     }
 
     pub fn width(self) -> f32 {
@@ -52,15 +52,15 @@ impl AABB2 {
     }
 }
 
-impl Default for AABB2 {
+impl Default for AABB {
     fn default() -> Self {
         Self::UNIT
     }
 }
 
-impl From<AABB2> for Rectangle {
-    fn from(value: AABB2) -> Self {
-        let AABB2 { min, max } = value;
+impl From<AABB> for Rectangle {
+    fn from(value: AABB) -> Self {
+        let AABB { min, max } = value;
         Self {
             x: min.x,
             y: min.y,
@@ -70,7 +70,7 @@ impl From<AABB2> for Rectangle {
     }
 }
 
-impl Collider for AABB2 {
+impl Collider for AABB {
     #[inline]
     fn center(&self) -> Vetor2 {
         self.min + (self.max - self.min) * 0.5
@@ -116,13 +116,13 @@ impl Collider for AABB2 {
     }
 }
 
-impl CollidesWith for AABB2 {}
+impl CollidesWith for AABB {}
 
-impl CollidesWith<Circle> for AABB2 {}
+impl CollidesWith<Circle> for AABB {}
 
-impl CollidesWith<OBB2> for AABB2 {}
+impl CollidesWith<OBB> for AABB {}
 
-impl RaylibShapeDrawing for AABB2 {
+impl RaylibShapeDrawing for AABB {
     #[inline]
     fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
         d.draw_rectangle_rec(self, color);

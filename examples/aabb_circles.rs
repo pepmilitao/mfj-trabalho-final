@@ -10,7 +10,7 @@ fn main() {
         .title("AABBxCircle Collision Test")
         .build();
 
-    let mut a = AABB2::new_into((300., 300.), (420., 400.));
+    let mut a = AABB::new_into((300., 300.), (420., 400.));
     let mut b = Circle::new_into((500., 300.), 100.);
 
     while !rl.window_should_close() {
