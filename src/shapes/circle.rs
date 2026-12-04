@@ -23,6 +23,14 @@ impl Circle {
         Self::new(center.into(), radius)
     }
 
+    fn from_enclosing(points: &Vec<Vetor2>) -> Self {
+        assert!(points.len() > 0,"Nuvem de pontos deve ser maior que zero!");
+        let AABB2 { min, max } = AABB2::from_enclosing(points);
+        let center = (min + max) / 2.0;
+        let radius = points.iter().map(|p| (*p - center).mag_square()).max_by(f32::total_cmp).unwrap().sqrt();
+        Circle::new(center, radius)
+    }
+
     #[inline]
     pub fn is_degenerate(self) -> bool {
         self.radius <= 1e-6
