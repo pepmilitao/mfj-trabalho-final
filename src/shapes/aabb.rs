@@ -26,6 +26,21 @@ impl AABB2 {
         Self::new(p1.into(), p2.into())
     }
 
+    pub fn from_enclosing(points: &Vec<Vetor2>) -> Self {
+        assert!(points.len() > 0,"Nuvem de pontos deve ser maior que zero!");
+        let (mut minx, mut miny) = (f32::INFINITY, f32::INFINITY);
+        let (mut maxx, mut maxy) = (-f32::INFINITY, -f32::INFINITY);
+
+        for p in points {
+            minx = minx.min(p.x);
+            miny = miny.min(p.y);
+            maxx = maxx.max(p.x);
+            maxy = maxy.max(p.y);
+        }
+
+        AABB2::new(Vetor2::new(minx, miny), Vetor2::new(maxx, maxy))
+    }
+
     pub fn width(self) -> f32 {
         self.max.x - self.min.x
     }
