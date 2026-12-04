@@ -1,4 +1,6 @@
-use crate::vetor2::Vetor2;
+use raylib::drawing::RaylibDraw;
+
+use crate::{draw::RaylibShapeDrawing, vetor2::Vetor2};
 
 #[derive(Copy, Clone)]
 pub struct Line {
@@ -27,5 +29,11 @@ impl From<Line> for (Vetor2, Vetor2) {
     fn from(value: Line) -> Self {
         let Line { p1, p2 } = value;
         (p1, p2)
+    }
+}
+
+impl RaylibShapeDrawing for Line {
+    fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
+        d.draw_line_v(self.p1, self.p2, color);
     }
 }

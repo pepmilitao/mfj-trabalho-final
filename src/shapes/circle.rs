@@ -4,7 +4,7 @@ use raylib::drawing::RaylibDraw;
 
 use crate::prelude::*;
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy)]
 pub struct Circle {
     pub center: Vetor2,
     pub radius: f32,
@@ -13,14 +13,17 @@ pub struct Circle {
 impl Circle {
     pub const UNIT: Self = Self::new(Vetor2::ZERO, 1.);
 
+    #[inline]
     pub const fn new(center: Vetor2, radius: f32) -> Self {
         Self { center, radius }
     }
 
+    #[inline]
     pub fn new_into(center: impl Into<Vetor2>, radius: f32) -> Self {
         Self::new(center.into(), radius)
     }
 
+    #[inline]
     pub fn is_degenerate(self) -> bool {
         self.radius <= 1e-6
     }
@@ -41,15 +44,24 @@ impl Circle {
     }
 }
 
+impl Default for Circle {
+    fn default() -> Self {
+        Self::UNIT
+    }
+}
+
 impl Collider for Circle {
+    #[inline]
     fn center(&self) -> Vetor2 {
         self.center
     }
 
+    #[inline]
     fn edges(&self) -> Vec<Line> {
         Vec::new()
     }
 
+    #[inline]
     fn size(&self) -> Vetor2 {
         Vetor2::new(self.radius, self.radius)
     }
@@ -78,6 +90,7 @@ impl Collider for Circle {
         }
     }
 
+    #[inline]
     fn set_center(&mut self, pos: impl Into<Vetor2>) {
         self.center = pos.into();
     }
@@ -87,12 +100,16 @@ impl CollidesWith for Circle {}
 
 impl CollidesWith<AABB2> for Circle {}
 
+impl CollidesWith<OBB2> for Circle {}
+
 impl RaylibShapeDrawing for Circle {
+    #[inline]
     fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
         let Circle { center, radius } = self;
         d.draw_circle_v(center, radius, color);
     }
 
+    #[inline]
     fn draw_lines(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
         let Circle { center, radius } = self;
         d.draw_circle_lines_v(center, radius, color);

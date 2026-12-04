@@ -1,4 +1,4 @@
-use crate::{ponto2::Ponto2, vetor2::Vetor2};
+use crate::vetor2::Vetor2;
 use raylib::prelude::*;
 
 pub trait RaylibShapeDrawing
@@ -7,15 +7,11 @@ where
 {
     fn draw(self, d: &mut RaylibDrawHandle, color: Color);
     fn draw_lines(self, d: &mut RaylibDrawHandle, color: Color) {
-        let _ = color;
-        let _ = d;
-        todo!()
+        self.draw(d, color);
     }
     fn draw_lines_ex(self, d: &mut RaylibDrawHandle, line_thick: f32, color: Color) {
-        let _ = color;
         let _ = line_thick;
-        let _ = d;
-        todo!()
+        self.draw(d, color);
     }
 }
 
@@ -26,7 +22,7 @@ pub enum PosTexto {
 
 pub fn draw_arrow(
     draw_handle: &mut RaylibDrawHandle,
-    ponto_inicial: Ponto2,
+    ponto_inicial: Vetor2,
     direcao: Vetor2,
     expessura: f32,
     cor: Color,
@@ -43,12 +39,12 @@ pub fn draw_arrow(
     let direcao_norm = direcao.normalize();
     let perpendicular = direcao_norm.get_perpendicular();
 
-    let ponto_final_x = ponto_final.get_x();
-    let ponto_final_y = ponto_final.get_y();
-    let direcao_norm_x = direcao_norm.get_x();
-    let direcao_norm_y = direcao_norm.get_y();
-    let perpendicular_x = perpendicular.get_x();
-    let perpendicular_y = perpendicular.get_y();
+    let ponto_final_x = ponto_final.x;
+    let ponto_final_y = ponto_final.y;
+    let direcao_norm_x = direcao_norm.x;
+    let direcao_norm_y = direcao_norm.y;
+    let perpendicular_x = perpendicular.x;
+    let perpendicular_y = perpendicular.y;
 
     draw_handle.draw_triangle(
         (
@@ -70,8 +66,8 @@ pub fn draw_arrow(
         };
         draw_handle.draw_text(
             v.0.as_str(),
-            ponto_texto.get_x() as i32,
-            ponto_texto.get_y() as i32,
+            ponto_texto.x as i32,
+            ponto_texto.y as i32,
             20,
             Color::BLACK,
         );
@@ -84,8 +80,8 @@ pub fn draw_arrow(
                 ponto_inicial + direcao_norm * (grid_spacing * i) as f32 + perpendicular * 4.0;
             draw_handle.draw_text(
                 &i.to_string(),
-                ponto_numero.get_x() as i32,
-                ponto_numero.get_y() as i32,
+                ponto_numero.x as i32,
+                ponto_numero.y as i32,
                 20,
                 cor,
             );

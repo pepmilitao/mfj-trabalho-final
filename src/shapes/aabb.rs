@@ -3,11 +3,11 @@ use raylib::{drawing::RaylibDraw, ffi::Rectangle};
 
 use crate::{
     draw::RaylibShapeDrawing,
-    shapes::{Circle, Collider, CollidesWith, Line},
+    shapes::{Circle, Collider, CollidesWith, Line, OBB2},
     vetor2::Vetor2,
 };
 
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy)]
 pub struct AABB2 {
     pub min: Vetor2,
     pub max: Vetor2,
@@ -35,6 +35,12 @@ impl AABB2 {
     }
 }
 
+impl Default for AABB2 {
+    fn default() -> Self {
+        Self::UNIT
+    }
+}
+
 impl From<AABB2> for Rectangle {
     fn from(value: AABB2) -> Self {
         let AABB2 { min, max } = value;
@@ -48,6 +54,7 @@ impl From<AABB2> for Rectangle {
 }
 
 impl Collider for AABB2 {
+    #[inline]
     fn center(&self) -> Vetor2 {
         self.min + (self.max - self.min) * 0.5
     }
@@ -63,6 +70,7 @@ impl Collider for AABB2 {
         ]
     }
 
+    #[inline]
     fn size(&self) -> Vetor2 {
         self.max - self.min
     }
@@ -76,11 +84,13 @@ impl Collider for AABB2 {
         (center_p - extents_p, center_p + extents_p)
     }
 
+    #[inline]
     fn sat_axes(&self, rhs: impl Collider + Copy) -> Vec<Vetor2> {
         let _ = rhs;
         vec![Vetor2::RIGHT, Vetor2::UP]
     }
 
+    #[inline]
     fn set_center(&mut self, pos: impl Into<Vetor2>) {
         let size = self.size();
         let pos: Vetor2 = pos.into();
@@ -93,15 +103,20 @@ impl CollidesWith for AABB2 {}
 
 impl CollidesWith<Circle> for AABB2 {}
 
+impl CollidesWith<OBB2> for AABB2 {}
+
 impl RaylibShapeDrawing for AABB2 {
+    #[inline]
     fn draw(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
         d.draw_rectangle_rec(self, color);
     }
 
+    #[inline]
     fn draw_lines(self, d: &mut raylib::prelude::RaylibDrawHandle, color: raylib::prelude::Color) {
-        d.draw_rectangle_lines_ex(self, 2., color);
+        self.draw_lines_ex(d, 2., color);
     }
 
+    #[inline]
     fn draw_lines_ex(
         self,
         d: &mut raylib::prelude::RaylibDrawHandle,

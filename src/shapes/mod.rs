@@ -2,11 +2,13 @@ mod aabb;
 mod circle;
 mod line;
 mod obb;
+mod point;
 
 pub use aabb::*;
 pub use circle::*;
 pub use line::*;
 pub use obb::*;
+pub use point::*;
 
 use crate::vetor2::Vetor2;
 

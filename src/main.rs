@@ -1,6 +1,5 @@
 use matematica_e_fisica_para_jogos::{
     draw::{PosTexto, draw_arrow},
-    ponto2::Ponto2,
     vetor2::Vetor2,
 };
 use raylib::prelude::*;
@@ -36,7 +35,7 @@ fn main() {
         // Eixo x
         draw_arrow(
             &mut d,
-            Ponto2::new(grid_spacing as f32, (height * grid_spacing) as f32),
+            Vetor2::new(grid_spacing as f32, (height * grid_spacing) as f32),
             Vetor2::new(500.0, 0.0),
             1.0,
             Color::BLACK,
@@ -47,7 +46,7 @@ fn main() {
         // Eixo y
         draw_arrow(
             &mut d,
-            Ponto2::new(grid_spacing as f32, height as f32 - grid_spacing as f32),
+            Vetor2::new(grid_spacing as f32, height as f32 - grid_spacing as f32),
             Vetor2::new(0.0, -400.0),
             1.0,
             Color::BLACK,
@@ -56,19 +55,19 @@ fn main() {
         );
 
         // Pontos
-        let a = Ponto2::new(1.0, 3.0);
-        let b = Ponto2::new(4.0, 1.0);
+        let a = Vetor2::new(1.0, 3.0);
+        let b = Vetor2::new(4.0, 1.0);
 
         // Vetor
         let mut v = b - a;
-        v.set_y(-v.get_y());
+        v.y = -v.y;
 
         // Desenhar vetor
         draw_arrow(
             &mut d,
-            Ponto2::new(
-                (a.get_x() as i32 * grid_spacing + grid_spacing) as f32,
-                (height - a.get_y() as i32 * grid_spacing - grid_spacing) as f32,
+            Vetor2::new(
+                (a.x as i32 * grid_spacing + grid_spacing) as f32,
+                (height - a.y as i32 * grid_spacing - grid_spacing) as f32,
             ),
             v * grid_spacing as f32,
             3.0,
@@ -79,31 +78,31 @@ fn main() {
 
         // Desenhar pontos
         d.draw_circle(
-            a.get_x() as i32 * grid_spacing + grid_spacing,
-            height - a.get_y() as i32 * grid_spacing - grid_spacing,
+            a.x as i32 * grid_spacing + grid_spacing,
+            height - a.y as i32 * grid_spacing - grid_spacing,
             5.0,
             Color::BLUE,
         );
 
         d.draw_text(
             "A",
-            a.get_x() as i32 * grid_spacing + grid_spacing + 5,
-            height - a.get_y() as i32 * grid_spacing - grid_spacing + 5,
+            a.x as i32 * grid_spacing + grid_spacing + 5,
+            height - a.y as i32 * grid_spacing - grid_spacing + 5,
             20,
             Color::BLACK,
         );
 
         d.draw_circle(
-            b.get_x() as i32 * grid_spacing + grid_spacing,
-            height - b.get_y() as i32 * grid_spacing - grid_spacing,
+            b.x as i32 * grid_spacing + grid_spacing,
+            height - b.y as i32 * grid_spacing - grid_spacing,
             5.0,
             Color::BLUE,
         );
 
         d.draw_text(
             "B",
-            b.get_x() as i32 * grid_spacing + grid_spacing + 5,
-            height - b.get_y() as i32 * grid_spacing - grid_spacing + 5,
+            b.x as i32 * grid_spacing + grid_spacing + 5,
+            height - b.y as i32 * grid_spacing - grid_spacing + 5,
             20,
             Color::BLACK,
         );

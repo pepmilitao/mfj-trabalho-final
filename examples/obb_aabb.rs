@@ -7,7 +7,7 @@ fn main() {
     let (mut rl, thread) = raylib::init()
         .log_level(TraceLogLevel::LOG_ERROR)
         .size(width, height)
-        .title("AABB Collision Test")
+        .title("OBBxAABB Collision Test")
         .build();
 
     let u_1 = (0.8575, 0.5145);
