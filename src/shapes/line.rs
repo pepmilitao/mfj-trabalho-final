@@ -1,5 +1,6 @@
 use crate::vetor2::Vetor2;
 
+#[derive(Copy, Clone)]
 pub struct Line {
     pub p1: Vetor2,
     pub p2: Vetor2,

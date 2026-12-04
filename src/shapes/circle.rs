@@ -2,11 +2,7 @@
 
 use raylib::drawing::RaylibDraw;
 
-use crate::{
-    draw::RaylibShapeDrawing,
-    shapes::{AABB2, Collider, CollidesWith, Line},
-    vetor2::Vetor2,
-};
+use crate::prelude::*;
 
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Circle {
@@ -50,7 +46,7 @@ impl Collider for Circle {
         self.center
     }
 
-    fn edges(&self) -> Vec<crate::prelude::Line> {
+    fn edges(&self) -> Vec<Line> {
         Vec::new()
     }
 
@@ -87,13 +83,7 @@ impl Collider for Circle {
     }
 }
 
-impl CollidesWith for Circle {
-    fn collides_with(self, rhs: Self) -> bool {
-        let degenerate = self.is_degenerate() || rhs.is_degenerate();
-        let distance = (rhs.center - self.center).mag();
-        !degenerate && distance <= self.radius + rhs.radius
-    }
-}
+impl CollidesWith for Circle {}
 
 impl CollidesWith<AABB2> for Circle {}
 

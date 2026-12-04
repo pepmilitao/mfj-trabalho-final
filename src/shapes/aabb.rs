@@ -78,7 +78,7 @@ impl Collider for AABB2 {
 
     fn sat_axes(&self, rhs: impl Collider + Copy) -> Vec<Vetor2> {
         let _ = rhs;
-        vec![Vetor2::RIGHT, Vetor2::DOWN]
+        vec![Vetor2::RIGHT, Vetor2::UP]
     }
 
     fn set_center(&mut self, pos: impl Into<Vetor2>) {
@@ -89,14 +89,7 @@ impl Collider for AABB2 {
     }
 }
 
-impl CollidesWith for AABB2 {
-    fn collides_with(self, rhs: Self) -> bool {
-        !(self.max.x < rhs.min.x
-            || self.max.y < rhs.min.y
-            || self.min.x > rhs.max.x
-            || self.min.y > rhs.max.y)
-    }
-}
+impl CollidesWith for AABB2 {}
 
 impl CollidesWith<Circle> for AABB2 {}
 
