@@ -186,11 +186,27 @@ impl Mul<f32> for Vetor2 {
     }
 }
 
+impl Mul<Vetor2> for f32 {
+    type Output = Vetor2;
+
+    fn mul(self, rhs: Vetor2) -> Self::Output {
+        Self::Output::new(rhs.x * self, rhs.y * self)
+    }
+}
+
 impl Div<f32> for Vetor2 {
     type Output = Self;
 
     fn div(self, rhs: f32) -> Self::Output {
         Self::Output::new(self.x / rhs, self.y / rhs)
+    }
+}
+
+impl Div<Vetor2> for f32 {
+    type Output = Vetor2;
+
+    fn div(self, rhs: Vetor2) -> Self::Output {
+        Self::Output::new(rhs.x / self, rhs.y / self)
     }
 }
 

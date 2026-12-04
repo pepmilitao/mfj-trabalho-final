@@ -16,18 +16,20 @@ pub struct AABB2 {
 impl AABB2 {
     pub const UNIT: Self = Self::new(Vetor2::ZERO, Vetor2::ONE);
 
+    #[inline]
     pub const fn new(p1: Vetor2, p2: Vetor2) -> Self {
         let min = Vetor2::new(p1.x.min(p2.x), p1.y.min(p2.y));
         let max = Vetor2::new(p1.x.max(p2.x), p1.y.max(p2.y));
         Self { min, max }
     }
 
+    #[inline]
     pub fn new_into(p1: impl Into<Vetor2>, p2: impl Into<Vetor2>) -> Self {
         Self::new(p1.into(), p2.into())
     }
 
     pub fn from_enclosing(points: &Vec<Vetor2>) -> Self {
-        assert!(points.len() > 0,"Nuvem de pontos deve ser maior que zero!");
+        assert!(points.len() > 0, "Nuvem de pontos deve ser maior que zero!");
         let (mut minx, mut miny) = (f32::INFINITY, f32::INFINITY);
         let (mut maxx, mut maxy) = (-f32::INFINITY, -f32::INFINITY);
 

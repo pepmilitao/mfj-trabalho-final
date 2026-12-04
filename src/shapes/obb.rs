@@ -4,6 +4,7 @@ use raylib::{
     drawing::RaylibDraw,
     ffi::{Rectangle, Vector2},
 };
+use rayon::iter::{ParallelBridge, ParallelIterator};
 
 use crate::prelude::*;
 
@@ -34,6 +35,40 @@ impl OBB2 {
         matrix: impl Into<(Vetor2, Vetor2)>,
     ) -> Self {
         Self::new(center.into(), sizes.into(), matrix.into())
+    }
+
+    pub fn from_angle(center: Vetor2, extents: Vetor2, theta: f32) -> Self {
+        let u = Vetor2::from_angle(theta).normalize();
+        let v = Vetor2::from_angle(theta).normalize();
+        Self::new(center, extents, (u, v))
+    }
+
+    fn from_angle_enclosing(points: &Vec<Vetor2>, theta: f32) -> Self {
+        assert!(points.len() > 0, "Nuvem de pontos deve ser maior que zero!");
+
+        let u = Vetor2::from_angle(theta).normalize();
+        let v = Vetor2::new(-u.y, u.x).normalize();
+
+        let (minu, maxu) = minmax_projection(points, u);
+        let (minv, maxv) = minmax_projection(points, v);
+        let extents = Vetor2::new(maxu - minu, maxv - minv) / 2.0;
+        let center = ((minu + maxu) * u + (minv + maxv) * v) / 2.0;
+
+        OBB2::new(center, extents, (u, v))
+    }
+
+    pub fn from_points(points: &Vec<Vetor2>) -> Self {
+        assert!(points.len() > 0, "Nuvem de pontos deve ser maior que zero!");
+
+        (-90..90)
+            .par_bridge()
+            .map(|t| OBB2::from_angle_enclosing(points, (t as f32).to_radians()))
+            .min_by(|a, b| a.area().total_cmp(&b.area()))
+            .unwrap()
+    }
+
+    fn area(&self) -> f32 {
+        (self.extents.x * self.extents.y) * 4.0
     }
 }
 
@@ -124,4 +159,16 @@ impl RaylibShapeDrawing for OBB2 {
         ];
         d.draw_line_strip(&points, color);
     }
+}
+
+/// Função privada para pegar os valores mínimo e máximo das projeções
+/// de um vetor de pontos em um eixo.
+fn minmax_projection(points: &Vec<Vetor2>, axis: Vetor2) -> (f32, f32) {
+    let (mut min, mut max) = (f32::INFINITY, -f32::INFINITY);
+    for p in points {
+        let proj = p.dot(axis);
+        min = min.min(proj);
+        max = max.max(proj);
+    }
+    (min, max)
 }
