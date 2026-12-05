@@ -97,8 +97,8 @@ impl Collider for OBB {
 
     fn project(&self, axis: Vetor2) -> (f32, f32) {
         let center_p = self.center().dot(axis);
-        let extends_p = self.extents.dot(self.u).abs() * axis.dot(self.u).abs()
-            + self.extents.dot(self.v).abs() * axis.dot(self.v).abs();
+        let extends_p = self.extents.x * axis.dot(self.u).abs()
+            + self.extents.y * axis.dot(self.v).abs();
         // min, max
         (center_p - extends_p, center_p + extends_p)
     }
